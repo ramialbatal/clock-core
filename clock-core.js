@@ -797,6 +797,47 @@ export function startScene(canvas, scene, { groundAt = null, fps = 30, stillAt =
   return { stop, redraw: () => { if (!raf) { f.dt = 0; paint(); } } };
 }
 
+// ---- Story: a picture that changes as the visitor scrolls ------------------------------
+
+/**
+ * Which step of a story is being read: the last one whose top edge has passed the reading line (the first if none has).
+ * @param {number[]} tops  top edges of the steps on the screen, in page order
+ * @param {number} line    height of the reading line on the screen
+ */
+export const activeStep = (tops, line) => Math.max(0, tops.filter((y) => y <= line).length - 1);
+
+/**
+ * Run a scroll story: one picture stays in view while short steps of text scroll past it. Markup: a `.story` with a
+ * `.story-picture` and a `.story-steps` holding `[data-step="name"]` elements (hidden ones are skipped). The step
+ * being read gets the class "on", and `onStep` is called with its name every time it changes, also when going back up.
+ * @param {HTMLElement | null} story
+ * @param {(name: string) => void} onStep
+ */
+export function startStory(story, onStep) {
+  const picture = story?.querySelector(".story-picture");
+  if (!story || !picture) return;
+  const steps = /** @type {HTMLElement[]} */ ([...story.querySelectorAll("[data-step]")]);
+  let now = "", queued = false;
+  const check = () => {
+    queued = false;
+    const shownSteps = steps.filter((s) => s.offsetParent);
+    if (!shownSteps.length) return;   // the story is hidden in this view
+    const pic = picture.getBoundingClientRect(), tops = shownSteps.map((s) => s.getBoundingClientRect().top);
+    // On phones the picture sits above the text, so the reading line is in the space left below it.
+    const stacked = pic.width > story.clientWidth * 0.8;
+    const line = stacked ? pic.bottom + (innerHeight - pic.bottom) * 0.5 : innerHeight * 0.55;
+    const step = shownSteps[activeStep(tops, line)];
+    if (step.dataset.step === now) return;
+    now = step.dataset.step ?? "";
+    steps.forEach((s) => s.classList.toggle("on", s === step));
+    onStep(now);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  addEventListener("scroll", queue, { passive: true });
+  new ResizeObserver(queue).observe(story);   // also when the story is shown again after a change of view
+  check();
+}
+
 // ---- Languages on the page ----------------------------------------------------------
 
 /**
