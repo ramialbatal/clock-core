@@ -7,7 +7,9 @@ release; breaking changes get a new major version. Clocks pin an exact commit (o
 ## v1.10.0 (2026-12)
 
 - Scroll stories: `startStory` keeps one picture in view while short steps of text scroll past it, and tells the clock
-  which step is being read, so the picture can change with the words. Styles: `.story`, `.story-picture`,
+  which step is being read, so the picture can change with the words. Each step has a "Continue" button (on phones
+  always at the bottom of the screen), the picture shows a progress bar, and a quiz step can hold "Continue" back until
+  it is answered (`data-wait`). Styles: `.story`, `.story-picture`,
   `.story-steps`, `.story-big`. First used by the Emissions Clock.
 
 ## v1.9.0 (2026-11)
