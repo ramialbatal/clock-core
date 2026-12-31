@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v1.10.0 (2026-12)
+
+- Scroll stories: `startStory` keeps one picture in view while short steps of text scroll past it, and tells the clock
+  which step is being read, so the picture can change with the words. Each step has a "Continue" button (on phones
+  always at the bottom of the screen), the picture shows a progress bar, and a quiz step can hold "Continue" back until
+  it is answered (`data-wait`). Styles: `.story`, `.story-picture`,
+  `.story-steps`, `.story-big`. First used by the Emissions Clock.
+
 ## v1.9.0 (2026-11)
 
 From an accessibility and speed check of all five clocks (axe, Lighthouse, keyboard):

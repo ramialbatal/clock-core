@@ -521,3 +521,39 @@ body[data-state="loading"] .foot { display: none; }
 /* A clear ring around whatever the keyboard is on (a border colour change alone is too faint to see) */
 button.more:focus-visible, .help-btn:focus-visible, .embed-open:focus-visible, .act-open:focus-visible,
 .show-all:focus-visible, pre:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+/* ---- Story: a picture that stays while short steps of text scroll past (startStory) ----
+ * Markup: .story > .story-picture + .story-steps > [data-step] (h3, a short p, small for the fine print) */
+.story { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0 40px; margin-bottom: 40px; }
+.story-picture {
+  position: sticky; top: 16px; height: min(calc(100vh - 32px), 680px); display: flex; flex-direction: column;
+  padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+}
+.story-picture canvas { flex: 1; min-height: 0; width: 100%; display: block; }
+.story-steps > [data-step] { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
+.story-steps h3 { margin: 0 0 10px; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.2; }
+.story-steps p { margin: 0 0 12px; font-size: 1.12rem; color: #c6d1cd; }
+.story-steps b { color: var(--text); }
+.story-steps small { color: var(--muted); font-size: .88rem; }
+.story-steps input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.story-steps .story-big { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; color: var(--accent-2); }
+.story-steps > [data-step]:focus { outline: none; }   /* focused by "Continue", not a control */
+.story-steps button { align-self: flex-start; padding: 12px 24px; }
+[data-wait] > .story-next { display: none; }
+.story-progress { flex: none; display: flex; gap: 5px; height: 4px; margin-bottom: 12px; }
+.story-progress i { flex: 1; border-radius: 2px; background: var(--line); transition: background .3s; }
+.story-progress i.past { background: var(--text); }
+/* A quiz inside a step: .story-ask holds the question and its button */
+.story-ask:not([hidden]) { display: flex; flex-direction: column; }
+@media (max-width: 760px) {
+  /* Buttons stay at the bottom of the screen, always in the same place, while their step is read */
+  .story-steps > [data-step] { justify-content: flex-start; }
+  .story-ask { flex: 1; }
+  .story-steps button { align-self: stretch; margin-top: auto; position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 12px var(--bg); }
+  .story-steps p { margin-bottom: 8px; font-size: 1.05rem; }
+  .story-steps .story-big { font-size: 1.9rem; }
+  .story { display: block; }
+  .story-picture { top: 0; height: 40vh; height: 40svh; z-index: 2; margin: 0 -16px; padding: 12px 16px; border-width: 0 0 1px; border-radius: 0; }
+  .story-steps > [data-step] { min-height: 68vh; min-height: 68svh; padding: 16px 0; }
+}
+html[data-embed] .story { display: none; }

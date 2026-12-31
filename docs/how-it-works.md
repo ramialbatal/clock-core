@@ -135,6 +135,7 @@ Every clock is written for a visitor who is not technical and reads quickly (thi
    one or two sentences (phones show only the first, so the live number fits on the first screen), in a colour:
    green (good), amber (warning) or red (bad). For example 🔴 "We're heading the wrong way".
 2. **The live counter** (`section.hero`), with one human-scale line ("about 1,248 more every second").
+   After it, a clock may tell a [story](#stories-one-idea-at-a-time) (so far the Emissions Clock does).
 3. **Where we stand** (`section.standing`): two or three traffic-light cards from `C.statusCard`, each one short
    title and one sentence.
 4. **Countries**: a coloured badge (`C.badge`) and one number per card; the first six show, the rest behind
@@ -165,6 +166,22 @@ for each frame). `app.js` starts it with
   it when `dt` is 0. Call the returned `redraw()` after switching the view.
 - **Errors** are logged once and hide the canvas; the clock keeps working. The smoke test fails if the canvas did not
   paint.
+
+## Stories: one idea at a time
+
+A story explains the clock's topic in about five short steps. One picture stays in view while the words scroll past, and
+changes with them. `C.startStory(element, onStep)` finds the step being read; the clock draws the picture (see
+`js/story.js` in the Emissions Clock).
+
+- **The picture is the data.** One thing in it means one amount (a dot is a billion tonnes), and keeps that meaning
+  through every step.
+- **One idea per step:** a short title, one or two sentences, fine print in `<small>`.
+- **Let visitors do something:** guess a number before seeing it, then try a change and see what it does.
+- **Numbers come from the data,** the same ones as elsewhere on the page. Titles must stay true when they change.
+- **Show the way:** many people do not guess that they can scroll. Every step has a "Continue" button; a quiz says
+  clearly that it wants a guess, and shows "Continue" only after the answer (`data-wait`).
+- **Reduced motion:** jump straight to each step's final picture.
+- **Phones:** the picture takes the top 40% of the screen; each step must fit in the rest.
 
 ## Languages
 

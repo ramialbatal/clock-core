@@ -5,7 +5,7 @@ import {
   signed, pct, digits, escapeHtml, parseCsv, seriesByCode, namesByCode, num, shown, shownSign, project,
   interpolateMidYear, neededGrowth, verdict, sparkline, tYears, yearFraction, YEAR, fmt, once,
   restOfWorld, changeClass, trendText, signedPct, message, statusCard, badge, TONE_ICON, seeded,
-  LANGS, addStrings, t, tOr, hasText, setLang, lang, locale, isRtl, asLang, regionName, flagRegion
+  LANGS, addStrings, t, tOr, hasText, setLang, lang, locale, isRtl, asLang, regionName, flagRegion, activeStep
 } from "../clock-core.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not close to ${b}`);
@@ -294,4 +294,11 @@ test("flagRegion reads the region code inside a flag; tOr prefers the current la
     assert.equal(tOr("test.gas", "Methane"), "Méthane");
     assert.equal(tOr("test.none", "Methane"), "Methane");
   } finally { setLang("en"); }
+});
+
+test("activeStep: the last step past the reading line, or the first", () => {
+  assert.equal(activeStep([500, 900, 1300], 400), 0);     // story not reached yet
+  assert.equal(activeStep([-300, 380, 800], 400), 1);
+  assert.equal(activeStep([-300, 400, 800], 400), 1);     // exactly on the line counts
+  assert.equal(activeStep([-900, -500, -100], 400), 2);   // past the end: the last step stays
 });
