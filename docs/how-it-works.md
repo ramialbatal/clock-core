@@ -276,6 +276,9 @@ clock-core change before releasing it. The weekly scheduled run catches data sou
 
 ## Sources
 
+A card under a slider changes its words, and longer words would push the page around: give `C.steadyCard(card, messages)`
+everything the card can say, and it keeps the height of the longest message.
+
 `C.wireSources(list)` opens "Where do these numbers come from?" from every `[data-open-sources]` button: for each number,
 how we know it, how sure we are, and links to the original sources. A link to a clock ending in `#sources` opens it at
 once. Years far in the future go through `C.farYear`, so they never look more exact than they are.

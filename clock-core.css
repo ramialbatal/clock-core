@@ -583,6 +583,9 @@ html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays st
 .story-steps input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .story-steps .story-big { margin: 0; font-size: 1.8rem; font-weight: 700; line-height: 1.2; color: var(--accent-2); }
 .story-steps .status-card { padding: 12px 16px; }
+.status-card.steady { display: grid; }   /* as tall as its longest message, so nothing moves with the slider */
+.status-card.steady > * { grid-area: 1 / 1; min-width: 0; }
+.status-card .spare { visibility: hidden; }
 .story-nav { display: flex; gap: 10px; position: sticky; bottom: 0; background: var(--bg); }   /* stays in place if very large text makes the slide scroll */
 .story-nav button { margin: 0; min-height: 50px; font-size: 1.05rem; }
 .story-next { flex: 1; }

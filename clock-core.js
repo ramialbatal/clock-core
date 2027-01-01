@@ -586,6 +586,30 @@ export function statusCard({ label, msg, pct = null, barLabel = "" }) {
 export const badge = (tone, label) => (tone ? `<span class="badge ${tone}">${escapeHtml(label)}</span>` : "");
 
 /**
+ * Keep a card that changes with a slider as tall as its longest message, so the page around it never moves.
+ * Every message waits invisibly behind the real one: the height is right in any language, font and width.
+ * @param {HTMLElement} card  a `.status-card`, with its own title and text inside
+ * @param {{ icon: string, title: string, text?: string }[]} messages  everything the card can say
+ */
+export function steadyCard(card, messages) {
+  const shown = document.createElement("div");
+  shown.append(...card.childNodes);
+  const spare = new Map(messages.map((m) => [`${m.title}|${m.text ?? ""}`, m]));
+  card.classList.add("steady");
+  card.replaceChildren(shown, ...[...spare.values()].map((m) => {
+    const box = document.createElement("div"), title = document.createElement("p"), text = document.createElement("p");
+    box.className = "spare";
+    box.setAttribute("aria-hidden", "true");
+    title.className = "sc-title";
+    title.textContent = `${m.icon} ${m.title}`;
+    text.className = "sc-text";
+    text.textContent = m.text ?? "";
+    box.append(title, text);
+    return box;
+  }));
+}
+
+/**
  * HTML for the small picture in the answer: the line of what really happened, up to a dot for today and, if there is
  * one, the dashed line of what was promised, with the gap between them shaded. All points are [year, value], in order;
  * the two lines share one scale, which starts just below the lowest value.
