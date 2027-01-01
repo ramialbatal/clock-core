@@ -99,7 +99,7 @@ export const asLang = (code) => (typeof code === "string" && Object.hasOwn(LANGS
 /** @type {Record<Lang, Record<string, string>>} */
 const STRINGS = {
   en: {
-    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.numbers": "All the numbers", "core.countries": "See the countries", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
+    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.numbers": "All the numbers", "core.countries": "See the countries", "core.reality": "Reality", "core.promise": "Promise", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
     "core.na": "n/a", "core.onTrack": "On track", "core.close": "Close", "core.offTrack": "Off track", "core.backwards": "Going backwards",
     "core.showYearly": "Show yearly values", "core.yearly": "Yearly data", "core.hideYearly": "Hide yearly data",
     "core.showAll": "Show all {n} countries", "core.error": "Something went wrong while loading the data.",
@@ -110,7 +110,7 @@ const STRINGS = {
     "core.embed.credit": "Open the full clock",
   },
   fr: {
-    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.countries": "Voir les pays", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
+    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.countries": "Voir les pays", "core.reality": "Réalité", "core.promise": "Promesse", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
     "core.na": "n.d.", "core.onTrack": "Sur la bonne voie", "core.close": "Presque", "core.offTrack": "Pas assez vite", "core.backwards": "Dans le mauvais sens",
     "core.showYearly": "Voir les valeurs annuelles", "core.yearly": "Données annuelles", "core.hideYearly": "Masquer les données annuelles",
     "core.showAll": "Voir les {n} pays", "core.error": "Un problème est survenu pendant le chargement des données.",
@@ -121,7 +121,7 @@ const STRINGS = {
     "core.embed.credit": "Ouvrir l’horloge complète",
   },
   es: {
-    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.countries": "Ver los países", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
+    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.countries": "Ver los países", "core.reality": "Realidad", "core.promise": "Promesa", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
     "core.na": "sin datos", "core.onTrack": "Va bien", "core.close": "Casi", "core.offTrack": "Demasiado lento", "core.backwards": "Va hacia atrás",
     "core.showYearly": "Ver los datos anuales", "core.yearly": "Datos anuales", "core.hideYearly": "Ocultar los datos anuales",
     "core.showAll": "Ver todos los países ({n})", "core.error": "Hubo un problema al cargar los datos.",
@@ -132,7 +132,7 @@ const STRINGS = {
     "core.embed.credit": "Abrir el reloj completo",
   },
   ar: {
-    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.countries": "شاهد الدول", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
+    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.countries": "شاهد الدول", "core.reality": "الواقع", "core.promise": "الوعد", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
     "core.na": "غير متاح", "core.onTrack": "على المسار الصحيح", "core.close": "قريب", "core.offTrack": "أبطأ من اللازم", "core.backwards": "يتراجع",
     "core.showYearly": "عرض القيم السنوية", "core.yearly": "البيانات السنوية", "core.hideYearly": "إخفاء البيانات السنوية",
     "core.showAll": "عرض كل الدول ({n})", "core.error": "حدث خطأ أثناء تحميل البيانات.",
@@ -575,17 +575,55 @@ export function statusCard({ label, msg, pct = null, barLabel = "" }) {
 export const badge = (tone, label) => (tone ? `<span class="badge ${tone}">${escapeHtml(label)}</span>` : "");
 
 /**
+ * HTML for the small picture in the answer: the line of what really happened, up to a dot for today and, if there is
+ * one, the dashed line of what was promised, with the gap between them shaded. All points are [year, value], in order;
+ * the two lines share one scale, which starts just below the lowest value.
+ * @param {{ real: [number, number][], promise?: [number, number][], from: string | number, to: string | number, now?: string | number }} chart
+ *   from, to: the years written under the ends; now: the year written next to today's dot (when a promise goes further)
+ */
+export function promiseChart({ real, promise = [], from, to, now = "" }) {
+  const all = [...real, ...promise], xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+  const x0 = Math.min(...xs), xr = Math.max(...xs) - x0 || 1, y0 = Math.min(...ys), yr = Math.max(...ys) - y0 || 1;
+  const X = (/** @type {number} */ x) => +(((x - x0) / xr) * 100).toFixed(1);
+  const Y = (/** @type {number} */ y) => +(92 - ((y - y0) / yr) * 84).toFixed(1);
+  const line = (/** @type {[number, number][]} */ ps) => ps.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ");
+  const last = real[real.length - 1];
+  const rising = promise.length > 0 && promise[promise.length - 1][1] > last[1];
+  let gap = "";
+  if (promise.length > 1) {
+    // Shade from where the promise starts to today; the promise's value today is read off its line.
+    const start = promise[0][0], k = Math.max(1, promise.findIndex((p) => p[0] >= last[0]));
+    const [a, b] = [promise[k - 1], promise[k]], at = a[1] + (b[1] - a[1]) * Math.min(1, (last[0] - a[0]) / (b[0] - a[0]));
+    gap = line([...real.filter((p) => p[0] >= start), [last[0], at], ...promise.slice(0, k).reverse()]);
+  }
+  const word = (/** @type {string} */ cls, /** @type {string} */ key) => `<span class="${cls}"><i></i>${escapeHtml(t(key))}</span>`;
+  return `<div class="answer-chart${gap ? " promise" : ""}${rising ? " rising" : ""}" aria-hidden="true"><div class="ac-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${
+    gap ? `<polygon class="ac-gap" points="${gap}"></polygon><polyline class="ac-promise" points="${line(promise)}"></polyline>` : ""
+  }<polyline class="ac-real" pathLength="1" points="${line(real)}"></polyline></svg><b style="left: ${X(last[0])}%; top: ${Y(last[1])}%;">${
+    now === "" ? "" : `<span>${escapeHtml(String(now))}</span>`}</b></div><div class="ac-key"><span>${escapeHtml(String(from))}</span>${
+    gap ? word("real", "core.reality") + word("promise", "core.promise") : ""}<span>${escapeHtml(String(to))}</span></div></div>`;
+}
+
+/**
  * Show a message in the answer banner at the top of the page (#answer, #answer-icon, #answer-title, #answer-text).
  * The text's first sentence always shows; later sentences go in a span.answer-more that phones hide.
+ * The title's size follows its length (--len), so it stays on one line. An optional picture under it shows why.
  * @param {Message} m
+ * @param {string} [chart]  HTML from promiseChart()
  */
-export function showAnswer(m) {
+export function showAnswer(m, chart = "") {
   const box = document.getElementById("answer");
   if (!box) return;
   box.dataset.tone = m.tone;
   const set = (/** @type {string} */ id, /** @type {string} */ t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
   set("answer-icon", m.icon);
   set("answer-title", m.title);
+  box.style.setProperty("--len", String(m.title.length));
+  const old = box.querySelector(".answer-chart");
+  if ((old?.outerHTML ?? "") !== chart) {   // the same picture again: leave it, so it does not draw itself twice
+    old?.remove();
+    document.getElementById("answer-title")?.insertAdjacentHTML("afterend", chart);
+  }
   // First sentence always; the rest in a span that phones hide (clock-core.css), so the live number fits on screen
   const box2 = document.getElementById("answer-text");
   if (box2) {
@@ -1243,18 +1281,22 @@ function recoverFromError() {
   document.addEventListener("visibilitychange", again);
 }
 
-/** Wire the "?" explainer dialog (#help) to its open and close buttons. */
-export function wireHelp() {
-  const help = /** @type {HTMLDialogElement | null} */ (document.getElementById("help"));
+/**
+ * Wire an explainer dialog to its [data-open-<id>] and [data-close-<id>] buttons: the "?" one (#help), or another
+ * with class "popup".
+ * @param {string} [id]
+ */
+export function wireHelp(id = "help") {
+  const help = /** @type {HTMLDialogElement | null} */ (document.getElementById(id));
   if (!help) return;
-  document.querySelectorAll("[data-open-help]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(`[data-open-${id}]`).forEach((b) => b.addEventListener("click", () => {
     if (help.showModal) help.showModal(); else help.setAttribute("open", "");
     const sheet = help.querySelector(".sheet");
     if (sheet) sheet.scrollTop = 0;
     /** @type {HTMLElement | null} */ (help.querySelector(".close"))?.focus({ preventScroll: true });
   }));
   const close = () => (help.close ? help.close() : help.removeAttribute("open"));
-  document.querySelectorAll("[data-close-help]").forEach((b) => b.addEventListener("click", close));
+  document.querySelectorAll(`[data-close-${id}]`).forEach((b) => b.addEventListener("click", close));
   help.addEventListener("click", (e) => { if (e.target === help) close(); });   // tap outside
 }
 

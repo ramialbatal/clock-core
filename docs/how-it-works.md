@@ -172,6 +172,8 @@ for each frame). `app.js` starts it with
 Visitors get slides, not a long page to scroll:
 
 1. **The cover:** the answer and the live number, filling one screen (`C.startDeck`, class `cover` on `<html>`).
+   The answer is a title of a few words (about 25 letters, so it fits on one line) over a small picture of what really
+   happened next to what was promised: `C.showAnswer(message, C.promiseChart({ real, promise, from, to, now }))`.
 2. **The story:** five or six short steps, one at a time. One picture stays on the screen and changes with the words.
    `C.startStory(dialog, onStep, { onCheck, onEnd })` runs the steps; the clock draws the picture (see `js/story.js` in the
    Emissions and Renewables Clocks).
