@@ -1281,18 +1281,22 @@ function recoverFromError() {
   document.addEventListener("visibilitychange", again);
 }
 
-/** Wire the "?" explainer dialog (#help) to its open and close buttons. */
-export function wireHelp() {
-  const help = /** @type {HTMLDialogElement | null} */ (document.getElementById("help"));
+/**
+ * Wire an explainer dialog to its [data-open-<id>] and [data-close-<id>] buttons: the "?" one (#help), or another
+ * with class "popup".
+ * @param {string} [id]
+ */
+export function wireHelp(id = "help") {
+  const help = /** @type {HTMLDialogElement | null} */ (document.getElementById(id));
   if (!help) return;
-  document.querySelectorAll("[data-open-help]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(`[data-open-${id}]`).forEach((b) => b.addEventListener("click", () => {
     if (help.showModal) help.showModal(); else help.setAttribute("open", "");
     const sheet = help.querySelector(".sheet");
     if (sheet) sheet.scrollTop = 0;
     /** @type {HTMLElement | null} */ (help.querySelector(".close"))?.focus({ preventScroll: true });
   }));
   const close = () => (help.close ? help.close() : help.removeAttribute("open"));
-  document.querySelectorAll("[data-close-help]").forEach((b) => b.addEventListener("click", close));
+  document.querySelectorAll(`[data-close-${id}]`).forEach((b) => b.addEventListener("click", close));
   help.addEventListener("click", (e) => { if (e.target === help) close(); });   // tap outside
 }
 

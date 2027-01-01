@@ -6,6 +6,8 @@ release; breaking changes get a new major version. Clocks pin an exact commit (o
 
 ## v2.1.0 (2027-01)
 
+- `wireHelp(id)` can wire a second explainer: a `<dialog id="<id>" class="popup">` with `data-open-<id>` and
+  `data-close-<id>` buttons looks and works like the "?" one.
 - **New:** `promiseChart` draws a small picture for the answer: what really happened, what was promised, and the gap.
   `showAnswer` takes it as an optional second argument. New strings: `core.reality`, `core.promise`.
 - The answer's title stays on one line: its size follows its length.
