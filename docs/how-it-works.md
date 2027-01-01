@@ -169,10 +169,16 @@ for each frame). `app.js` starts it with
 
 ## Stories: one idea at a time
 
-A story explains the clock's topic in five or six short steps, like a presentation: a button opens it, one step shows at a
-time, and "Next" and "Back" always sit in the same place. One picture stays on the screen and changes with the words.
-`C.startStory(dialog, onStep, onCheck)` runs the steps; the clock draws the picture (see `js/story.js` in the Emissions and
-Renewables Clocks).
+Visitors get slides, not a long page to scroll:
+
+1. **The cover:** the answer and the live number, filling one screen (`C.startDeck`, class `cover` on `<html>`).
+2. **The story:** five or six short steps, one at a time. One picture stays on the screen and changes with the words.
+   `C.startStory(dialog, onStep, { onCheck, onEnd })` runs the steps; the clock draws the picture (see `js/story.js` in the
+   Emissions and Renewables Clocks).
+3. **All the numbers:** the goal, the countries and the method (class `numbers` on `<html>`). This page scrolls, because it
+   is a list to look things up in. A view without a story goes straight from the cover to here.
+
+"Next" and "Back" sit in the same place on all of them.
 
 - **The picture is the data.** One thing in it means one amount (a dot is a billion tonnes), and keeps that meaning
   through every step.

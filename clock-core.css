@@ -524,8 +524,8 @@ button.more:focus-visible, .help-btn:focus-visible, .embed-open:focus-visible, .
 
 /* ---- Story: a short presentation, one step at a time, without scrolling (startStory) ----
  * Markup: dialog.story > .story-head (h2) + .story-picture + .story-steps > [data-step] (h3, a short p, small for
- * the fine print; .story-extra hides on short screens). Upright phones: full screen, picture above the words; it gives
- * up some height when a step needs more room. Anything wider: side by side. "Next" and "Back" never move. */
+ * the fine print; .story-extra hides on short screens). Upright phones: picture above the words; it gives up some height
+ * when a step needs more room. Landscape: side by side. "Next" and "Back" never move. */
 dialog.story {
   box-sizing: border-box; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0;
   padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
@@ -535,7 +535,6 @@ dialog.story[open] {
   display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(130px, 34vh) minmax(min-content, 1fr) auto; grid-template-rows: auto minmax(130px, 34dvh) minmax(min-content, 1fr) auto;
 }
-dialog.story::backdrop { background: rgba(0,0,0,.75); }
 html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays still */
 .story-head { display: flex; align-items: center; gap: 16px; }
 .story-head h2 { flex: none; margin: 0; font-size: .95rem; font-weight: 600; color: var(--muted); }
@@ -558,9 +557,8 @@ html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays st
 .story-nav button { margin: 0; min-height: 50px; font-size: 1.05rem; }
 .story-next { flex: 1; }
 .story-back { background: none; color: var(--text); border: 1px solid var(--line); }
-.story-back.off { display: none; }
 .story-nav button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-@media (min-width: 761px), (orientation: landscape) {
+@media (orientation: landscape) {
   dialog.story[open] { column-gap: 40px; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto minmax(min-content, 1fr) auto; }
   .story-steps { display: flex; flex-direction: column; justify-content: center; }
   .story-steps > [data-step] { min-height: 0; }
@@ -569,8 +567,8 @@ html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays st
   .story-next { flex: none; min-width: 220px; margin-inline-start: auto !important; }
 }
 @media (min-width: 761px) and (min-height: 501px) {
-  dialog.story { width: min(1180px, 94vw); height: min(680px, 92vh); margin: auto; padding: 18px 28px 22px; border: 1px solid var(--line); border-radius: 18px; }
-  dialog.story[open] { gap: 14px 44px; }
+  dialog.story { padding: 18px max(16px, (100vw - 1148px) / 2) 22px; }   /* in line with .wrap */
+  dialog.story[open] { gap: 14px 48px; }
   .story-steps h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 12px; }
   .story-steps p { font-size: 1.12rem; margin-bottom: 12px; }
   .story-steps .story-big { font-size: 2.2rem; }
@@ -596,3 +594,44 @@ html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays st
   .story-nav button { min-height: 42px; padding-block: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .story-steps > [data-step].on { animation: none; } }
+
+/* ---- Slides: the cover (startDeck) ---------------------------------------------------------------------
+ * html.cover: the answer and the live number fill one screen, with the story's buttons in the story's place.
+ * html.numbers: everything else, a page that scrolls, with "Back" in the same place. */
+.cover body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.cover .top { flex: 1 0 auto; min-height: 0; }   /* the picture takes the room that is left */
+.cover .scene { height: 100vh; height: 100dvh; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.cover main { width: 100%; }
+.cover .hero { margin-bottom: 14px; }
+.cover .act-open { display: flex; width: fit-content; margin-inline: auto; }
+.cover main > :not(.answer):not(.hero), .cover .hero details, .cover .foot { display: none !important; }
+.numbers .answer, .numbers .hero .since { display: none; }   /* the cover has said these */
+.numbers main:focus { outline: none; }
+.numbers body.has-scene { --stage-h: 215px; }
+.deck-nav { position: sticky; bottom: 0; z-index: 3; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.deck-nav .story-nav { position: static; width: 100%; background: none; }
+.deck-nav .story-back { background: var(--bg); }
+.numbers .deck-nav { padding-top: 22px; background: linear-gradient(transparent, var(--bg) 22px); pointer-events: none; }
+.numbers .deck-nav button { pointer-events: auto; }
+@media (min-width: 761px) and (min-height: 501px) { .deck-nav { padding-bottom: 22px; } }
+@media (orientation: landscape) and (min-width: 641px) {   /* side by side: the answer, then the number */
+  .cover main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .cover .answer, .cover .hero { margin: 0 0 18px; align-content: center; }
+  .cover .big { font-size: clamp(1.5rem, 4.4vw, 3.4rem); }
+}
+@media (orientation: portrait) and (max-width: 640px) {   /* one comparison is enough on a phone, and none on a short one */
+  .cover .hero .since:not(:last-of-type) { display: none; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  .cover .hero .since { display: none; }
+  .cover .top .wrap > h1 { font-size: 1.2rem; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .cover .has-scene .top { padding: 10px 0 6px; }
+  .cover .sub, .cover .hero .since, .cover .embed-open, .cover .answer-more { display: none; }
+  .cover .answer, .cover .hero { margin-bottom: 10px; padding: 8px 14px; }
+  .cover .answer-title { font-size: 1.25rem; }
+  .cover .answer-text { margin-top: 4px; font-size: .9rem; }
+  .cover .act-open { margin-top: 5px; padding: 3px 12px; font-size: .84rem; }
+  .cover .unit { margin-bottom: 0; }
+}

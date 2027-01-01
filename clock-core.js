@@ -99,7 +99,7 @@ export const asLang = (code) => (typeof code === "string" && Object.hasOwn(LANGS
 /** @type {Record<Lang, Record<string, string>>} */
 const STRINGS = {
   en: {
-    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.finish": "Done", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
+    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.numbers": "All the numbers", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
     "core.na": "n/a", "core.onTrack": "On track", "core.close": "Close", "core.offTrack": "Off track", "core.backwards": "Going backwards",
     "core.showYearly": "Show yearly values", "core.yearly": "Yearly data", "core.hideYearly": "Hide yearly data",
     "core.showAll": "Show all {n} countries", "core.error": "Something went wrong while loading the data.",
@@ -110,7 +110,7 @@ const STRINGS = {
     "core.embed.credit": "Open the full clock",
   },
   fr: {
-    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.finish": "Terminer", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
+    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
     "core.na": "n.d.", "core.onTrack": "Sur la bonne voie", "core.close": "Presque", "core.offTrack": "Pas assez vite", "core.backwards": "Dans le mauvais sens",
     "core.showYearly": "Voir les valeurs annuelles", "core.yearly": "Données annuelles", "core.hideYearly": "Masquer les données annuelles",
     "core.showAll": "Voir les {n} pays", "core.error": "Un problème est survenu pendant le chargement des données.",
@@ -121,7 +121,7 @@ const STRINGS = {
     "core.embed.credit": "Ouvrir l’horloge complète",
   },
   es: {
-    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.finish": "Terminar", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
+    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
     "core.na": "sin datos", "core.onTrack": "Va bien", "core.close": "Casi", "core.offTrack": "Demasiado lento", "core.backwards": "Va hacia atrás",
     "core.showYearly": "Ver los datos anuales", "core.yearly": "Datos anuales", "core.hideYearly": "Ocultar los datos anuales",
     "core.showAll": "Ver todos los países ({n})", "core.error": "Hubo un problema al cargar los datos.",
@@ -132,7 +132,7 @@ const STRINGS = {
     "core.embed.credit": "Abrir el reloj completo",
   },
   ar: {
-    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.finish": "إنهاء", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
+    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
     "core.na": "غير متاح", "core.onTrack": "على المسار الصحيح", "core.close": "قريب", "core.offTrack": "أبطأ من اللازم", "core.backwards": "يتراجع",
     "core.showYearly": "عرض القيم السنوية", "core.yearly": "البيانات السنوية", "core.hideYearly": "إخفاء البيانات السنوية",
     "core.showAll": "عرض كل الدول ({n})", "core.error": "حدث خطأ أثناء تحميل البيانات.",
@@ -800,20 +800,19 @@ export function startScene(canvas, scene, { groundAt = null, fps = 30, stillAt =
 // ---- Story: a short presentation, one idea at a time ------------------------------------
 
 /**
- * Run a story as a presentation: a full-screen slide on phones, a landscape one on larger screens, one step at a time,
- * without scrolling. Markup: a `<dialog class="story">` with a `.story-head` (the title), a `.story-picture` and a
+ * Run a story as a presentation: full-screen slides, one step at a time, without scrolling. Markup: a `<dialog class="story">` with a `.story-head` (the title), a `.story-picture` and a
  * `.story-steps` holding `[data-step="name"]` elements (hidden ones are skipped). This adds the close button, a
- * progress bar, and one pair of buttons that never moves: a small "Back" and a large "Next" ("Done" on the last step).
- * The left and right arrow keys work too, and Escape closes.
+ * progress bar, and one pair of buttons that never moves: a small "Back" (on the first step it closes the story, back to
+ * the cover) and a large "Next" ("All the numbers" on the last step). The arrow keys work too, and Escape closes.
  *
  * A quiz step has `data-wait` and `data-check="Check my answer"`: the large button then shows those words. Pressing it
  * removes `data-wait`, calls `onCheck` with the step's name, and the button becomes "Next".
  * @param {HTMLElement | null} story
  * @param {(name: string) => void} onStep    called with the step's name every time it changes, also when going back
- * @param {(name: string) => void} [onCheck]
+ * @param {{ onCheck?: (name: string) => void, onEnd?: () => void }} [options]  onEnd: after the last step; show the numbers
  * @returns {{ open: () => void }}  open: show the story from its first step
  */
-export function startStory(story, onStep, onCheck = () => {}) {
+export function startStory(story, onStep, { onCheck = () => {}, onEnd = () => {} } = {}) {
   const head = story?.querySelector(".story-head"), box = story?.querySelector(".story-steps");
   if (!(story instanceof HTMLDialogElement) || !head || !box) return { open: () => {} };
   const dialog = story;
@@ -832,7 +831,7 @@ export function startStory(story, onStep, onCheck = () => {}) {
 
   const label = () => {
     const step = steps()[at], last = at === steps().length - 1;
-    next.textContent = "wait" in step.dataset ? step.dataset.check ?? t("core.next") : t(last ? "core.finish" : "core.next");
+    next.textContent = "wait" in step.dataset ? step.dataset.check ?? t("core.next") : t(last ? "core.numbers" : "core.next");
   };
   /** Keyboard and screen reader users continue from the words on the screen. */
   const focusStep = () => { const step = steps()[at]; step.tabIndex = -1; step.focus({ preventScroll: true }); };
@@ -844,7 +843,6 @@ export function startStory(story, onStep, onCheck = () => {}) {
     for (const s of all) s.classList.toggle("on", s === list[at]);
     dialog.scrollTop = 0;
     progress.innerHTML = list.map((_, i) => `<i${i <= at ? ' class="past"' : ""}></i>`).join("");
-    back.classList.toggle("off", at === 0);
     label();
     focusStep();
     onStep(list[at].dataset.step ?? "");
@@ -856,19 +854,94 @@ export function startStory(story, onStep, onCheck = () => {}) {
       onCheck(step.dataset.step ?? "");
       label();
       focusStep();
-    } else if (at === steps().length - 1) dialog.close();
-    else go(at + 1);
+    } else if (at === steps().length - 1) {
+      dialog.close();
+      onEnd();
+    } else go(at + 1);
   }
+  const backward = () => { if (at === 0) dialog.close(); else go(at - 1); };
 
   next.addEventListener("click", forward);
-  back.addEventListener("click", () => go(at - 1));
+  back.addEventListener("click", backward);
   head.querySelector(".close")?.addEventListener("click", () => dialog.close());
   story.addEventListener("keydown", (e) => {
     if (e.target instanceof HTMLInputElement || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;   // a slider keeps its arrows
     e.preventDefault();
-    if ((e.key === "ArrowRight") !== isRtl()) { if (!("wait" in steps()[at].dataset)) go(at + 1); } else go(at - 1);
+    if ((e.key === "ArrowRight") !== isRtl()) { if (!("wait" in steps()[at].dataset)) forward(); } else backward();
   });
   return { open: () => { if (!dialog.open) dialog.showModal(); go(0); } };
+}
+
+/**
+ * Turn the page into slides. The first one is the cover: the clock's answer and live number, filling the screen without
+ * scrolling. "Next" opens the story, and "All the numbers" the rest of the page (goal, countries, method), which
+ * scrolls because it is a list to look things up in. The buttons sit where the story has its own. The browser's back
+ * button returns from the numbers to the cover. Does nothing in an embed.
+ * @param {() => (null | (() => Promise<void> | void))} story  how to open the story, or null if this view has none
+ * @returns {{ update: () => void, numbers: () => void }}  update: call after a change of view; numbers: show them
+ */
+export function startDeck(story) {
+  if (isEmbed()) return { update: () => {}, numbers: () => {} };
+  const root = document.documentElement;
+  document.body.insertAdjacentHTML("beforeend", `<nav class="deck-nav ready-only"><div class="wrap story-nav">
+      <button type="button" class="story-back"></button>
+      <button type="button" class="story-next">${escapeHtml(t("core.next"))}</button></div></nav>`);
+  const side = /** @type {HTMLElement} */ (document.querySelector(".deck-nav .story-back"));
+  const next = /** @type {HTMLElement} */ (document.querySelector(".deck-nav .story-next"));
+  let pushed = false;   // whether the cover is the previous entry in the browser's history
+  const onCover = () => root.classList.contains("cover");
+
+  const update = () => {
+    next.textContent = t(story() ? "core.next" : "core.numbers");
+    side.textContent = t(onCover() ? "core.numbers" : "core.previous");
+    side.hidden = onCover() && !story();
+    next.hidden = !onCover();
+  };
+  /** @param {boolean} cover */
+  const show = (cover) => {
+    root.classList.toggle("cover", cover);
+    root.classList.toggle("numbers", !cover);
+    update();
+    scrollTo(0, 0);
+  };
+  const numbers = () => {
+    if (!onCover()) return;
+    history.pushState({ numbers: true }, "");
+    pushed = true;
+    show(false);
+    const main = document.querySelector("main");
+    if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); }
+  };
+  const forward = async () => {
+    const open = story();
+    if (!open) return numbers();
+    try { await open(); } catch (err) { console.error("The story is unavailable:", err); numbers(); }
+  };
+
+  next.addEventListener("click", forward);
+  side.addEventListener("click", () => {
+    if (onCover()) return numbers();
+    if (pushed) {
+      history.back();
+      setTimeout(() => { if (!onCover()) show(true); }, 400);   // some in-app browsers ignore it
+      return;
+    }
+    history.replaceState(null, "");
+    show(true);
+  });
+  addEventListener("popstate", () => {
+    const cover = !history.state?.numbers;
+    if (cover) pushed = false;
+    if (cover !== onCover()) show(cover);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== (isRtl() ? "ArrowLeft" : "ArrowRight") || !onCover() || document.querySelector("dialog[open]")) return;
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+    e.preventDefault();
+    forward();
+  });
+  show(!history.state?.numbers);
+  return { update, numbers };
 }
 
 // ---- Languages on the page ----------------------------------------------------------

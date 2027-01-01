@@ -6,13 +6,15 @@ release; breaking changes get a new major version. Clocks pin an exact commit (o
 
 ## v2.0.0 (2027-01)
 
-Only stories change; a clock without one can upgrade without touching anything.
+The clock becomes a set of slides. A clock without a story can upgrade without touching anything.
 
+- **New:** `startDeck` turns the page into slides. The first is the cover, the answer and the live number on one screen;
+  "Next" opens the story, and "All the numbers" the rest of the page. "Back" and the browser's back button return.
 - **Breaking:** `startStory` is now a presentation instead of a scroll story. Scrolling with a new button under every step
-  confused visitors. One step shows at a time, with a small "Back" and a large "Next" that never move: full screen on phones,
-  a landscape slide on larger screens. The story must be a `<dialog class="story">` with a `.story-head`; a quiz names its
-  button in `data-check` and gets its answer through the new third argument, `onCheck`; `begin` is now `open`.
-- **Removed:** `activeStep` and the string `core.continue`. New strings: `core.next`, `core.previous`, `core.finish`.
+  confused visitors. One full-screen step shows at a time, with a small "Back" and a large "Next" that never move. The
+  story must be a `<dialog class="story">` with a `.story-head`; a quiz names its button in `data-check`; the third argument
+  holds `onCheck` (the quiz was answered) and `onEnd` (after the last step); `begin` is now `open`.
+- **Removed:** `activeStep` and the string `core.continue`. New strings: `core.next`, `core.previous`, `core.numbers`.
 
 ## v1.10.0 (2026-12)
 
