@@ -169,19 +169,21 @@ for each frame). `app.js` starts it with
 
 ## Stories: one idea at a time
 
-A story explains the clock's topic in about five short steps. One picture stays in view while the words scroll past, and
-changes with them. `C.startStory(element, onStep)` finds the step being read; the clock draws the picture (see
-`js/story.js` in the Emissions Clock).
+A story explains the clock's topic in five or six short steps, like a presentation: a button opens it, one step shows at a
+time, and "Next" and "Back" always sit in the same place. One picture stays on the screen and changes with the words.
+`C.startStory(dialog, onStep, onCheck)` runs the steps; the clock draws the picture (see `js/story.js` in the Emissions and
+Renewables Clocks).
 
 - **The picture is the data.** One thing in it means one amount (a dot is a billion tonnes), and keeps that meaning
   through every step.
 - **One idea per step:** a short title, one or two sentences, fine print in `<small>`.
 - **Let visitors do something:** guess a number before seeing it, then try a change and see what it does.
 - **Numbers come from the data,** the same ones as elsewhere on the page. Titles must stay true when they change.
-- **Show the way:** many people do not guess that they can scroll. Every step has a "Continue" button; a quiz says
-  clearly that it wants a guess, and shows "Continue" only after the answer (`data-wait`).
+- **One button, one place:** visitors never scroll or look for the next step. In a quiz, the same button says "Check my
+  answer" first (`data-wait` and `data-check`), then "Next".
 - **Reduced motion:** jump straight to each step's final picture.
-- **Phones:** the picture takes the top 40% of the screen; each step must fit in the rest.
+- **Phones:** the picture takes about a third of the screen; each step must fit in the rest without scrolling, in every
+  language, also on a small phone with the browser bars showing (375 x 553).
 
 ## Languages
 
