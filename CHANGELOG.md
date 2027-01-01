@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v2.1.0 (2027-01)
+
+- **New:** `promiseChart` draws a small picture for the answer: what really happened, what was promised, and the gap.
+  `showAnswer` takes it as an optional second argument. New strings: `core.reality`, `core.promise`.
+- The answer's title stays on one line: its size follows its length.
+
 ## v2.0.0 (2027-01)
 
 The clock becomes a set of slides. A clock without a story can upgrade without touching anything.

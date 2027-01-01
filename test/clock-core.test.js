@@ -1,7 +1,7 @@
 // Unit tests for the pure parts of clock-core. Run with: npm test (node --test, no dependencies).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {
+import { promiseChart,
   signed, pct, digits, escapeHtml, parseCsv, seriesByCode, namesByCode, num, shown, shownSign, project,
   interpolateMidYear, neededGrowth, verdict, sparkline, tYears, yearFraction, YEAR, fmt, once,
   restOfWorld, changeClass, trendText, signedPct, message, statusCard, badge, TONE_ICON, seeded,
@@ -261,7 +261,7 @@ test("languages: every language has clock-core's strings, with the same placehol
     "core.backwards", "core.na", "core.showYearly", "core.yearly", "core.hideYearly", "core.showAll", "core.error", "core.language",
     "core.close.button", "core.embed.button", "core.embed.title", "core.embed.text", "core.embed.copy", "core.embed.copied",
     "core.embed.preview", "core.embed.credit", "core.embed.short", "core.act.button", "core.act.intro", "core.act.source", "core.done", "core.stats",
-    "core.next", "core.previous", "core.numbers", "core.countries"]; };
+    "core.next", "core.previous", "core.numbers", "core.countries", "core.reality", "core.promise"]; };
   try {
     for (const code of Object.keys(LANGS)) {
       for (const k of keys(code)) {
@@ -295,4 +295,16 @@ test("flagRegion reads the region code inside a flag; tOr prefers the current la
     assert.equal(tOr("test.gas", "Methane"), "Méthane");
     assert.equal(tOr("test.none", "Methane"), "Methane");
   } finally { setLang("en"); }
+});
+
+test("promiseChart: both lines on one scale, the gap up to today, and nothing promised without a promise", () => {
+  const html = promiseChart({ real: [[2015, 40], [2020, 40], [2025, 50]], promise: [[2020, 40], [2030, 20]], from: 2015, to: 2030, now: 2025 });
+  assert.match(html, /class="ac-real"[^>]*points="0,36 33.3,36 66.7,8"/);      // the highest value is at the top
+  assert.match(html, /class="ac-promise" points="33.3,36 100,92"/);              // the lowest at the bottom
+  assert.match(html, /class="ac-gap" points="33.3,36 66.7,8 66.7,64 33.3,36"/);   // the promise today: halfway, 30
+  assert.match(html, /left: 66.7%; top: 8%;"><span>2025</);
+  assert.doesNotMatch(html, /rising/);
+  const alone = promiseChart({ real: [[2015, 40], [2025, 50]], from: 2015, to: 2025 });
+  assert.doesNotMatch(alone, /ac-gap|ac-promise|core\.|Promise/);
+  assert.match(promiseChart({ real: [[2015, 1]], from: "<b>", to: 2 }), /&lt;b&gt;/);
 });
