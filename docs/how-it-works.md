@@ -176,7 +176,7 @@ Visitors get slides, not a long page to scroll:
    `C.startStory(dialog, onStep, { onCheck, onEnd })` runs the steps; the clock draws the picture (see `js/story.js` in the
    Emissions and Renewables Clocks).
 3. **All the numbers:** the goal, the countries and the method (class `numbers` on `<html>`). This page scrolls, because it
-   is a list to look things up in. A view without a story goes straight from the cover to here.
+   is a list to look things up in; a "See the countries" button shows there is more below. A view without a story goes straight from the cover to here.
 
 "Next" and "Back" sit in the same place on all of them.
 

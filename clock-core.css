@@ -606,7 +606,8 @@ html:has(dialog.story[open]) { overflow: hidden; }   /* the page behind stays st
 .cover .act-open { display: flex; width: fit-content; margin-inline: auto; }
 .cover main > :not(.answer):not(.hero), .cover .hero details, .cover .foot { display: none !important; }
 .numbers .answer, .numbers .hero .since { display: none; }   /* the cover has said these */
-.numbers main:focus { outline: none; }
+.numbers main:focus, #countries-title:focus { outline: none; }
+#countries-title { scroll-margin-top: 20px; }
 .numbers body.has-scene { --stage-h: 215px; }
 .deck-nav { position: sticky; bottom: 0; z-index: 3; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .deck-nav .story-nav { position: static; width: 100%; background: none; }

@@ -99,7 +99,7 @@ export const asLang = (code) => (typeof code === "string" && Object.hasOwn(LANGS
 /** @type {Record<Lang, Record<string, string>>} */
 const STRINGS = {
   en: {
-    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.numbers": "All the numbers", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
+    "core.act.button": "What can I do?", "core.act.intro": "Three things that make a real difference, backed by evidence.", "core.act.source": "Source", "core.next": "Next", "core.previous": "Back", "core.numbers": "All the numbers", "core.countries": "See the countries", "core.done": "Got it", "core.stats": "Visits are counted anonymously with GoatCounter: no cookies, no personal data.",
     "core.na": "n/a", "core.onTrack": "On track", "core.close": "Close", "core.offTrack": "Off track", "core.backwards": "Going backwards",
     "core.showYearly": "Show yearly values", "core.yearly": "Yearly data", "core.hideYearly": "Hide yearly data",
     "core.showAll": "Show all {n} countries", "core.error": "Something went wrong while loading the data.",
@@ -110,7 +110,7 @@ const STRINGS = {
     "core.embed.credit": "Open the full clock",
   },
   fr: {
-    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
+    "core.act.button": "Que puis-je faire ?", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.countries": "Voir les pays", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
     "core.na": "n.d.", "core.onTrack": "Sur la bonne voie", "core.close": "Presque", "core.offTrack": "Pas assez vite", "core.backwards": "Dans le mauvais sens",
     "core.showYearly": "Voir les valeurs annuelles", "core.yearly": "Données annuelles", "core.hideYearly": "Masquer les données annuelles",
     "core.showAll": "Voir les {n} pays", "core.error": "Un problème est survenu pendant le chargement des données.",
@@ -121,7 +121,7 @@ const STRINGS = {
     "core.embed.credit": "Ouvrir l’horloge complète",
   },
   es: {
-    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
+    "core.act.button": "¿Qué puedo hacer?", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.countries": "Ver los países", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
     "core.na": "sin datos", "core.onTrack": "Va bien", "core.close": "Casi", "core.offTrack": "Demasiado lento", "core.backwards": "Va hacia atrás",
     "core.showYearly": "Ver los datos anuales", "core.yearly": "Datos anuales", "core.hideYearly": "Ocultar los datos anuales",
     "core.showAll": "Ver todos los países ({n})", "core.error": "Hubo un problema al cargar los datos.",
@@ -132,7 +132,7 @@ const STRINGS = {
     "core.embed.credit": "Abrir el reloj completo",
   },
   ar: {
-    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
+    "core.act.button": "ماذا يمكنني أن أفعل؟", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.countries": "شاهد الدول", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
     "core.na": "غير متاح", "core.onTrack": "على المسار الصحيح", "core.close": "قريب", "core.offTrack": "أبطأ من اللازم", "core.backwards": "يتراجع",
     "core.showYearly": "عرض القيم السنوية", "core.yearly": "البيانات السنوية", "core.hideYearly": "إخفاء البيانات السنوية",
     "core.showAll": "عرض كل الدول ({n})", "core.error": "حدث خطأ أثناء تحميل البيانات.",
@@ -878,9 +878,12 @@ export function startStory(story, onStep, { onCheck = () => {}, onEnd = () => {}
  * scrolls because it is a list to look things up in. The buttons sit where the story has its own. The browser's back
  * button returns from the numbers to the cover. Does nothing in an embed.
  * @param {() => (null | (() => Promise<void> | void))} story  how to open the story, or null if this view has none
+ * On the numbers page the large button says "See the countries" and goes down to `countries`, so visitors know there is more
+ * below; it leaves once they are there.
+ * @param {HTMLElement | null} [countries]  the heading of the country list
  * @returns {{ update: () => void, numbers: () => void }}  update: call after a change of view; numbers: show them
  */
-export function startDeck(story) {
+export function startDeck(story, countries = null) {
   if (isEmbed()) return { update: () => {}, numbers: () => {} };
   const root = document.documentElement;
   document.body.insertAdjacentHTML("beforeend", `<nav class="deck-nav ready-only"><div class="wrap story-nav">
@@ -888,14 +891,16 @@ export function startDeck(story) {
       <button type="button" class="story-next">${escapeHtml(t("core.next"))}</button></div></nav>`);
   const side = /** @type {HTMLElement} */ (document.querySelector(".deck-nav .story-back"));
   const next = /** @type {HTMLElement} */ (document.querySelector(".deck-nav .story-next"));
+  let reached = !countries;   // whether the countries are on the screen, or already above it
   let pushed = false;   // whether the cover is the previous entry in the browser's history
   const onCover = () => root.classList.contains("cover");
 
   const update = () => {
-    next.textContent = t(story() ? "core.next" : "core.numbers");
+    next.innerHTML = onCover() ? escapeHtml(t(story() ? "core.next" : "core.numbers"))
+      : `${escapeHtml(t("core.countries"))} <span aria-hidden="true">↓</span>`;
     side.textContent = t(onCover() ? "core.numbers" : "core.previous");
     side.hidden = onCover() && !story();
-    next.hidden = !onCover();
+    next.hidden = !onCover() && reached;
   };
   /** @param {boolean} cover */
   const show = (cover) => {
@@ -918,7 +923,19 @@ export function startDeck(story) {
     try { await open(); } catch (err) { console.error("The story is unavailable:", err); numbers(); }
   };
 
-  next.addEventListener("click", forward);
+  const toCountries = () => {
+    if (!countries) return;
+    countries.tabIndex = -1;
+    countries.focus({ preventScroll: true });
+    countries.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  if (countries) {
+    new IntersectionObserver(([e]) => {
+      reached = e.isIntersecting;
+      update();
+    }, { root: document, rootMargin: "100000px 0px -35% 0px" }).observe(countries);
+  }
+  next.addEventListener("click", () => { if (onCover()) forward(); else toCountries(); });
   side.addEventListener("click", () => {
     if (onCover()) return numbers();
     if (pushed) {
