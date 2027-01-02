@@ -613,13 +613,15 @@ export function steadyCard(card, messages) {
  * HTML for the small picture in the answer: the line of what really happened, up to a dot for today and, if there is
  * one, the dashed line of what was promised, with the gap between them shaded. All points are [year, value], in order;
  * the two lines share one scale, which starts just below the lowest value.
- * @param {{ real: [number, number][], promise?: [number, number][], from: string | number, to: string | number, now?: string | number, goal?: string, ahead?: [number, number][], pace?: string }} chart
+ * @param {{ real: [number, number][], promise?: [number, number][], from: string | number, to: string | number, now?: string | number, goal?: string, ahead?: [number, number][], pace?: string, flat?: { from: number, label: string } }} chart
  *   from, to: the years written under the ends; now: the year written next to today's dot (when a promise goes further);
  *   goal: the name of the dashed line, when it is not a promise;
  *   ahead: where things go at today's pace, from today on, with its name in `pace`. Use it when the gap is still to come:
- *   the gap is then shaded between this line and the promise, which should start today too, and the key names these two.
+ *   the gap is then shaded between this line and the promise, which should start today too, and the key names these two;
+ *   flat: the years since `from` in which nothing moved, for a line whose point is that it stands still. They are bright and
+ *   shaded, the years before them pale, and the label (such as "Barely moved since 2023") stands under them, in place of `to`.
  */
-export function promiseChart({ real, promise = [], from, to, now = "", goal = t("core.promise"), ahead = [], pace = "" }) {
+export function promiseChart({ real, promise = [], from, to, now = "", goal = t("core.promise"), ahead = [], pace = "", flat }) {
   const all = [...real, ...promise, ...ahead], xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
   const x0 = Math.min(...xs), xr = Math.max(...xs) - x0 || 1, y0 = Math.min(...ys), yr = Math.max(...ys) - y0 || 1;
   const X = (/** @type {number} */ x) => +(((x - x0) / xr) * 100).toFixed(1);
@@ -635,13 +637,16 @@ export function promiseChart({ real, promise = [], from, to, now = "", goal = t(
     const [a, b] = [promise[k - 1], promise[k]], at = a[1] + (b[1] - a[1]) * Math.min(1, (last[0] - a[0]) / (b[0] - a[0]));
     gap = line([...real.filter((p) => p[0] >= start), [last[0], at], ...promise.slice(0, k).reverse()]);
   }
+  const still = flat ? real.filter((p) => p[0] >= flat.from) : [];
   const word = (/** @type {string} */ cls, /** @type {string} */ text) => `<span class="${cls}"><i></i>${escapeHtml(text)}</span>`;
-  return `<div class="answer-chart${gap ? " promise" : ""}${rising ? " rising" : ""}${ahead.length ? " ahead" : ""}" aria-hidden="true"><div class="ac-plot"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${
+  return `<div class="answer-chart${gap ? " promise" : ""}${rising ? " rising" : ""}${ahead.length ? " ahead" : ""}${flat ? " still" : ""}" aria-hidden="true"><div class="ac-plot">${
+    still.length ? `<span class="ac-still" style="left: ${X(still[0][0])}%;"></span>` : ""}<svg viewBox="0 0 100 100" preserveAspectRatio="none">${
     gap ? `<polygon class="ac-gap" points="${gap}"></polygon><polyline class="ac-promise" points="${line(promise)}"></polyline>` : ""
   }${ahead.length ? `<polyline class="ac-pace" points="${line(ahead)}"></polyline>` : ""
-  }<polyline class="ac-real" pathLength="1" points="${line(real)}"></polyline></svg><b style="left: ${X(last[0])}%; top: ${Y(last[1])}%;">${
+  }<polyline class="ac-real" pathLength="1" points="${line(real)}"></polyline>${
+    still.length ? `<polyline class="ac-flat" points="${line(still)}"></polyline>` : ""}</svg><b style="left: ${X(last[0])}%; top: ${Y(last[1])}%;">${
     now === "" ? "" : `<span>${escapeHtml(String(now))}</span>`}</b></div><div class="ac-key"><span>${escapeHtml(String(from))}</span>${
-    gap ? (ahead.length ? word("pace", pace) : word("real", t("core.reality"))) + word("promise", goal) : ""}<span>${escapeHtml(String(to))}</span></div></div>`;
+    gap ? (ahead.length ? word("pace", pace) : word("real", t("core.reality"))) + word("promise", goal) : ""}<span${flat ? ' class="flat"' : ""}>${escapeHtml(flat ? flat.label : String(to))}</span></div></div>`;
 }
 
 /**
