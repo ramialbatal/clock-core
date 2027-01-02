@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v2.3.0 (2027-01)
+
+- `promiseChart` takes `ahead` and `pace`: a line from today at today's pace, for a goal whose gap is still to come.
+
 ## v2.2.0 (2027-01)
 
 - **New:** `wireSources` opens "Where do these numbers come from?": each number with how we know it, how sure we are, and
