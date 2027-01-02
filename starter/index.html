@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who is online? A data story in 100 people</title>
+  <meta name="description" content="How many people in the world use the internet? A short story in 100 people, from open data.">
+
+  <!-- In this folder the kit is one level up. In your own project, load it from the web instead, pinned to one version:
+       https://cdn.jsdelivr.net/gh/ramialbatal/data-story-kit@<version>/data-story-kit.css (and .js) -->
+  <link rel="stylesheet" href="../data-story-kit.css">
+  <script type="importmap">{ "imports": { "data-story-kit": "../data-story-kit.js" } }</script>
+
+  <style>
+    /* Your five colours */
+    :root { --accent: #5b9dff; --accent-2: #a9c8ff; --tint: #111c33; --glow: rgba(91,157,255,.35); --on-accent: #07101f; }
+    /* The story's picture: 100 people as dots */
+    .people { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; align-content: center; }
+    .people i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background .4s; }
+    .people i.on { background: var(--accent); }
+    @media (orientation: landscape) { .people { grid-template-columns: repeat(10, 1fr); width: min(100%, 52vh); margin-inline: auto; gap: 6px; } }
+    .years { columns: 9em; padding: 0; list-style: none; }
+  </style>
+  <script type="module" src="story.js"></script>
+</head>
+<body data-state="loading">
+  <header class="top"><div class="wrap">
+    <h1>Who is online?</h1>
+    <p class="sub">The world's internet users, in 100 people</p>
+  </div></header>
+
+  <div class="status loading-only" role="status"><div class="spinner" aria-hidden="true"></div><p>Getting the latest data…</p></div>
+  <div class="status error-only" role="alert"><p><strong>The data could not load.</strong></p><p class="hint" id="error-msg"></p><button id="retry" type="button">Try again</button></div>
+
+  <main class="wrap ready-only">
+    <!-- 1. The cover: the answer in one line, and one big number -->
+    <section class="answer" id="answer" aria-live="polite">
+      <p class="answer-icon" id="answer-icon" aria-hidden="true"></p>
+      <h2 class="answer-title" id="answer-title"></h2>
+      <p class="answer-text" id="answer-text"></p>
+    </section>
+    <section class="hero">
+      <p class="label">Still offline in <span data-last></span></p>
+      <div class="big"><span data-offline></span></div>
+      <p class="unit">of every 100 people</p>
+    </section>
+
+    <!-- 2. The numbers page, for those who want the detail -->
+    <section class="method">
+      <h2>Every year</h2>
+      <ul class="years" id="years"></ul>
+      <p><button type="button" class="link-btn" data-open-sources>Where do these numbers come from?</button></p>
+    </section>
+  </main>
+
+  <!-- 3. The story: one idea per step. Add, remove or reorder the steps here -->
+  <dialog class="story" id="story" aria-labelledby="story-title">
+    <header class="story-head"><h2 id="story-title">The story in 100 people</h2></header>
+    <div class="story-picture"><div class="people" id="people" aria-hidden="true"></div></div>
+    <div class="story-steps">
+      <div data-step="now">
+        <h3>Imagine the world as 100 people</h3>
+        <p>In <span data-last></span>, <b data-now></b> of them used the internet.</p>
+        <small>Used it at least once in the last three months, on any device.</small>
+      </div>
+      <div data-step="quiz" data-wait data-check="Check my answer">
+        <h3>How many were online in <span data-first></span>?</h3>
+        <p id="ask"><b>Take a guess:</b> move the slider and watch the people.</p>
+        <p class="story-big"><output id="guess-out" for="guess"></output></p>
+        <input id="guess" type="range" min="0" max="100" value="50" aria-label="Your guess, out of 100 people">
+      </div>
+      <div data-step="offline">
+        <h3>How many are still offline?</h3>
+        <p>In <span data-first></span>, <b data-offline-then></b> of the 100 were offline. Today it is <b data-offline></b>.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

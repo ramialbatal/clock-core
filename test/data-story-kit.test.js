@@ -1,4 +1,4 @@
-// Unit tests for the pure parts of clock-core. Run with: npm test (node --test, no dependencies).
+// Unit tests for the pure parts of data-story-kit. Run with: npm test (node --test, no dependencies).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -6,7 +6,7 @@ import {
   interpolateMidYear, neededGrowth, verdict, sparkline, tYears, yearFraction, YEAR, fmt, once,
   restOfWorld, changeClass, trendText, signedPct, message, statusCard, badge, TONE_ICON, seeded,
   LANGS, addStrings, t, tOr, hasText, setLang, lang, locale, isRtl, asLang, regionName, flagRegion
-} from "../clock-core.js";
+} from "../data-story-kit.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not close to ${b}`);
 
@@ -190,9 +190,9 @@ test("message, statusCard and badge build plain-language pieces", () => {
   assert.equal(badge("ok", "▼ Falling"), '<span class="badge ok">▼ Falling</span>');
 });
 
-test("clock-core.css is well-formed: comments and braces balance (a stray */ silently drops the next rule)", async () => {
+test("data-story-kit.css is well-formed: comments and braces balance (a stray */ silently drops the next rule)", async () => {
   const { readFile } = await import("node:fs/promises");
-  const css = await readFile(new URL("../clock-core.css", import.meta.url), "utf8");
+  const css = await readFile(new URL("../data-story-kit.css", import.meta.url), "utf8");
   const opens = css.split("/*").length - 1, closes = css.split("*/").length - 1;
   assert.equal(closes, opens, "every /* needs exactly one */");
   const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -256,7 +256,7 @@ test("languages: numbers, percentages, signs and verdicts follow the language", 
   assert.equal(pct(4.86), "4.9%");
 });
 
-test("languages: every language has clock-core's strings, with the same placeholders", () => {
+test("languages: every language has data-story-kit's strings, with the same placeholders", () => {
   const keys = (code) => { setLang(code); return Object.keys(LANGS).length && ["core.onTrack", "core.close", "core.offTrack",
     "core.backwards", "core.na", "core.showYearly", "core.yearly", "core.hideYearly", "core.showAll", "core.error", "core.language",
     "core.close.button", "core.embed.button", "core.embed.title", "core.embed.text", "core.embed.copy", "core.embed.copied",
@@ -322,4 +322,9 @@ test("farYear: exact when near, rounded when far, and 'after 2100' at the end", 
   assert.deepEqual(farYear(2058, 2027), { year: 2060, late: false });
   assert.deepEqual(farYear(2099, 2027), { year: 2100, late: false });
   assert.deepEqual(farYear(2103, 2027), { year: 2100, late: true });
+});
+
+test("the old name clock-core.js still gives everything", async () => {
+  const [kit, old] = await Promise.all([import("../data-story-kit.js"), import("../clock-core.js")]);
+  assert.deepEqual(Object.keys(old), Object.keys(kit));
 });

@@ -1,14 +1,14 @@
 {
-  "name": "clock-core",
-  "version": "2.5.0",
-  "description": "Shared, dependency-free JavaScript and CSS for live data clocks.",
+  "name": "data-story-kit",
+  "version": "2.6.0",
+  "description": "Turn open data into a story people understand: slides, quizzes, live numbers and sources. Plain JavaScript and CSS, no build step.",
   "type": "module",
-  "main": "clock-core.js",
+  "main": "data-story-kit.js",
   "license": "MIT",
   "author": "Rami Albatal",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramialbatal/clock-core.git"
+    "url": "https://github.com/ramialbatal/data-story-kit.git"
   },
   "scripts": {
     "test": "node --test",
@@ -23,6 +23,8 @@
     "node": ">=20"
   },
   "files": [
+    "data-story-kit.js",
+    "data-story-kit.css",
     "clock-core.js",
     "clock-core.css"
   ]
