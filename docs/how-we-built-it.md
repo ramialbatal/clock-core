@@ -1,5 +1,8 @@
 # How we built it
 
+Names changed in January 2027: the clocks are now trackers, and `clock-core` is now `data-story-kit`. This page keeps the
+names used at the time.
+
 The clocks were built in a few short steps, each one building on the last. This is the order things happened in and
 why each decision was made.
 

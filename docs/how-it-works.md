@@ -2,24 +2,24 @@
 
 ## Repositories
 
-Each clock is its own open project, so people can contribute to one without touching the others or the personal site.
+Each tracker is its own open project, so people can contribute to one without touching the others or the personal site.
 
 | Repository | Contents | Served at |
 |---|---|---|
-| `clock-core` | Shared ES module and stylesheet, released with version tags | jsDelivr CDN, pinned by tag or commit |
-| `emissions-clock`, `renewables-clock`, `jobs-clock` | One clock each | GitHub Pages: `ramialbatal.github.io/<repo>/` |
-| `ramialbatal.github.io` | Personal website only; links to the clocks | `ramialbatal.github.io` |
+| `data-story-kit` | Shared ES module and stylesheet, released with version tags | jsDelivr CDN, pinned by tag or commit |
+| `co2-emissions-tracker`, `renewable-energy-tracker`, `global-warming-tracker`, `unemployment-tracker`, `peace-tracker` | One tracker each | GitHub Pages: `ramialbatal.github.io/<repo>/` |
+| `ramialbatal.github.io` | Personal website only; links to the trackers | `ramialbatal.github.io` |
 
-## Files in a clock
+## Files in a tracker
 
 ```
-index.html            page text, goal section, method, sources, "?" pop-up; loads clock-core and js/app.js
-css/theme.css         five colour variables + styles only this clock needs
+index.html            page text, goal section, method, sources, "?" pop-up; loads data-story-kit and js/app.js
+css/theme.css         five colour variables + styles only this tracker needs
 js/config.js          settings (sources, columns, countries, goals), typed with JSDoc. Start here.
 js/model.js           calculations as pure functions: no DOM, no network
 js/app.js             loading, rendering, the ticker callback
 test/model.test.js    unit tests for model.js (node --test, no dependencies)
-scripts/smoke.js      end-to-end test in headless Chromium (same file in every clock)
+scripts/smoke.js      end-to-end test in headless Chromium (same file in every tracker)
 scripts/check-style.js no em or en dashes (same file in every repository)
 .github/workflows/ci.yml  style, types, unit tests and smoke test on every pull request and weekly
 img/                  icon.svg, og-image.png (link preview, 1200×630)
@@ -28,18 +28,18 @@ img/                  icon.svg, og-image.png (link preview, 1200×630)
 ## How a page loads
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@<pin>/clock-core.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/data-story-kit@<pin>/data-story-kit.css">
 <link rel="stylesheet" href="css/theme.css">
-<script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@<pin>/clock-core.js" } }</script>
+<script type="importmap">{ "imports": { "data-story-kit": "https://cdn.jsdelivr.net/gh/ramialbatal/data-story-kit@<pin>/data-story-kit.js" } }</script>
 <script type="module" src="js/app.js" onerror="clockLoadFailed()"></script>
 ```
 
-`<pin>` is an exact commit (what the clocks use; it never moves) or a lowercase release tag. Each clock's current pin
-is in its `index.html`; `CHANGELOG.md` lists the commit of every clock-core version. If the code can't load (CDN
+`<pin>` is an exact commit (what the trackers use; it never moves) or a lowercase release tag. Each tracker's current pin
+is in its `index.html`; `CHANGELOG.md` lists the commit of every data-story-kit version. If the code can't load (CDN
 down, very old browser), a small inline script, `clockLoadFailed()`, shows the error box instead of the spinner.
 
-The import map lets every module write `import * as C from "clock-core"`. In Node (tests, type checking) the same
-name resolves to the `clock-core` dev dependency in `package.json`, pinned to the same commit. To upgrade clock-core,
+The import map lets every module write `import * as C from "data-story-kit"`. In Node (tests, type checking) the same
+name resolves to the `data-story-kit` dev dependency in `package.json`, pinned to the same commit. To upgrade data-story-kit,
 change the pin in all three places (two URLs, one dev dependency) and check the CDN URL returns 200.
 
 1. The body starts with `data-state="loading"`; CSS shows only `.loading-only` content.
@@ -55,22 +55,22 @@ stays hidden and the rest of the page works.
 GitHub Pages caches files for about 10 minutes, so after a merge visitors may see the old version briefly. There are no
 `?v=` cache-busting queries any more.
 
-## clock-core
+## data-story-kit
 
-See the table in the [clock-core README](../README.md#whats-inside). Highlights:
+See the table in the [data-story-kit README](../README.md#whats-inside). Highlights:
 
 - **Models:** `project(series, n, maxGrowth, year)` grows the latest year by its latest trend (capped);
   `interpolateMidYear(series, t)` turns yearly averages into a level at any moment; `neededGrowth` and `verdict`
   produce goal verdicts with the same words everywhere.
 - **Safety:** `escapeHtml` for any data text put into HTML; `signed` never shows "-0".
 - **Display:** `sparkline` colours follow which direction is good; `startTicker` reloads the page at New Year.
-- **Styles:** `clock-core.css` reads five variables each clock sets in `theme.css`: `--accent`, `--accent-2`,
+- **Styles:** `data-story-kit.css` reads five variables each tracker sets in `theme.css`: `--accent`, `--accent-2`,
   `--tint`, `--glow`, `--on-accent`. Meaning colours: `.good` / `.bad` (use these when "higher" isn't automatically
   good); `.up` / `.down` on sparklines mean good / bad as decided by `sparkline`'s `good` option.
 
 ## Data sources
 
-| Clock | What | Endpoint | Notes |
+| Tracker | What | Endpoint | Notes |
 |---|---|---|---|
 | Emissions | CO₂ by country | OWID grapher `annual-co2-emissions-per-country.csv` (filtered) | Global Carbon Project |
 | Emissions | Methane by country | OWID grapher `methane-emissions.csv` | Jones et al. |
@@ -125,7 +125,7 @@ so far  = annual × fraction of the year elapsed (UTC)
 
 ## Page layout: answer first, details on demand
 
-Every clock is written for a visitor who is not technical and reads quickly (think of a grandparent or a
+Every tracker is written for a visitor who is not technical and reads quickly (think of a grandparent or a
 12-year-old opening it by chance). Top to bottom:
 
 0. **The scene** (`canvas.scene` behind `header.top`): an animated picture that shows the topic before a word is
@@ -135,7 +135,7 @@ Every clock is written for a visitor who is not technical and reads quickly (thi
    one or two sentences (phones show only the first, so the live number fits on the first screen), in a colour:
    green (good), amber (warning) or red (bad). For example 🔴 "We're heading the wrong way".
 2. **The live counter** (`section.hero`), with one human-scale line ("about 1,248 more every second").
-   After it, a clock may tell a [story](#stories-one-idea-at-a-time) (so far the Emissions Clock does).
+   After it, a tracker may tell a [story](#stories-one-idea-at-a-time) (so far the CO₂ Emissions Tracker does).
 3. **Where we stand** (`section.standing`): two or three traffic-light cards from `C.statusCard`, each one short
    title and one sentence.
 4. **Countries**: a coloured badge (`C.badge`) and one number per card; the first six show, the rest behind
@@ -143,12 +143,12 @@ Every clock is written for a visitor who is not technical and reads quickly (thi
 5. **Details on demand**: `details.more-info` ("More", "What do these mean?") and `details.method` ("How we
    calculate this") hold every number, chart, method and source.
 
-All visitor-facing wording lives in each clock's `js/messages.js`, as pure functions that turn numbers into a
+All visitor-facing wording lives in each tracker's `js/messages.js`, as pure functions that turn numbers into a
 `Message` (tone, icon, title, text), with tests in `test/messages.test.js`. The page code only displays them.
 
 ## Scenes: the picture behind the header
 
-Each clock draws its own picture in `js/scene.js`, a function returning a `Scene` (`layout` after each resize, `draw`
+Each tracker draws its own picture in `js/scene.js`, a function returning a `Scene` (`layout` after each resize, `draw`
 for each frame). `app.js` starts it with
 `C.startScene(document.querySelector("canvas.scene"), myScene(), { groundAt: document.querySelector("header.top") })`.
 
@@ -164,7 +164,7 @@ for each frame). `app.js` starts it with
 - **Still frames:** with "reduce motion" the scene draws once, with `dt` 0. Things that move must already be in place
   on that frame (warm up particles in `layout`), and a scene that follows the page's view (gas, source) should snap to
   it when `dt` is 0. Call the returned `redraw()` after switching the view.
-- **Errors** are logged once and hide the canvas; the clock keeps working. The smoke test fails if the canvas did not
+- **Errors** are logged once and hide the canvas; the tracker keeps working. The smoke test fails if the canvas did not
   paint.
 
 ## Stories: one idea at a time
@@ -176,8 +176,8 @@ Visitors get slides, not a long page to scroll:
    happened next to what was promised: `C.showAnswer(message, C.promiseChart({ real, promise, from, to, now }))`. When the
    gap is still to come, `ahead` and `pace` add where today's pace leads. The picture must show what the title says.
 2. **The story:** five or six short steps, one at a time. One picture stays on the screen and changes with the words.
-   `C.startStory(dialog, onStep, { onCheck, onEnd })` runs the steps; the clock draws the picture (see `js/story.js` in the
-   Emissions and Renewables Clocks).
+   `C.startStory(dialog, onStep, { onCheck, onEnd })` runs the steps; the tracker draws the picture (see `js/story.js` in the
+   CO₂ Emissions and Renewable Energy Trackers).
 3. **All the numbers:** the goal, the countries and the method (class `numbers` on `<html>`). This page scrolls, because it
    is a list to look things up in; a "See the countries" button shows there is more below. A view without a story goes straight from the cover to here.
 
@@ -196,7 +196,7 @@ Visitors get slides, not a long page to scroll:
 
 ## Languages
 
-Every clock speaks English, French, Spanish and Arabic. Arabic is written right to left.
+Every tracker speaks English, French, Spanish and Arabic. Arabic is written right to left.
 
 - **Choosing the language.** An inline script at the top of `index.html` picks it before anything is drawn: `?lang=`
   in the address, then the visitor's last choice (`localStorage` "clock-lang"), then the browser's languages, then
@@ -206,7 +206,7 @@ Every clock speaks English, French, Spanish and Arabic. Arabic is written right 
 - **Text in the page.** Visible text in `index.html` stays in English and carries a key: `data-i18n="key"` (the
   element's HTML is replaced) or `data-i18n-attr="aria-label:key; title:key2"`. A translation keeps every element with
   an `id` or a `data-` fill attribute that the English has, so the live numbers still land in it.
-- **Text from the code.** Code reads words with `C.t("key", { n: 3 })`. Each clock keeps them in `js/i18n/en.js`
+- **Text from the code.** Code reads words with `C.t("key", { n: 3 })`. Each tracker keeps them in `js/i18n/en.js`
   (registered with `addStrings` in `messages.js`). Words that live in `config.js` (a gas's name) use
   `C.tOr("gas.ch4.label", gas.label)`. Never compare translated text: compare keys (verdicts have `verdict.key`).
 - **Translations.** `js/i18n/fr.js`, `es.js`, `ar.js` hold every `en.js` key and every page key. They load on demand
@@ -215,15 +215,15 @@ Every clock speaks English, French, Spanish and Arabic. Arabic is written right 
 - **Numbers and names.** `setLang` switches `fmt` and `pct` to the language (French `1 234,5`, Spanish `1.234,5`;
   Arabic keeps Western digits so counters stay readable). `signed` isolates its sign in right-to-left text. Country
   names come from the browser (`regionName(flagRegion(flag), englishName)`), so config.js needs no translations.
-- **Right to left.** clock-core.css uses start/end (logical) properties, so layouts mirror by themselves; numbers stay
+- **Right to left.** data-story-kit.css uses start/end (logical) properties, so layouts mirror by themselves; numbers stay
   left to right. In page code, position things with `style.insetInlineStart`, never `left`.
 - **Search engines.** Each page lists its languages with `<link rel="alternate" hreflang>` and the sitemap lists the
   `?lang=` addresses.
 
-## Embeds: the clock on other websites
+## Embeds: the tracker on other websites
 
-`?embed=1` turns a clock into a small widget: the scene strip with the clock's name, the coloured answer and the live
-number, plus "Open the full page". The inline script marks it (`<html data-embed>`) and clock-core.css hides the
+`?embed=1` turns a tracker into a small widget: the scene strip with the tracker's name, the coloured answer and the live
+number, plus "Open the full page". The inline script marks it (`<html data-embed>`) and data-story-kit.css hides the
 rest. `wireEmbed(footer)` adds a small "Add to your site" button to the top row, next to the language picker (the
 footer is only a fallback); it opens "Put this on your website": a dialog with the one-line
 `<iframe>` code (in the language and view on screen), a Copy button and a live preview. The smoke test checks the
@@ -231,7 +231,7 @@ widget fits a 360 by 300 frame.
 
 ## "What can I do?"
 
-Each clock lists three actions in `js/actions.js` (icon, key, source, link): one for everyday life, one close to home,
+Each tracker lists three actions in `js/actions.js` (icon, key, source, link): one for everyday life, one close to home,
 one to ask of leaders. Their words are the `act.<key>.t` and `act.<key>.x` keys in every language. `C.wireActions`
 puts a small button under the answer that opens them in a sheet. Keep each claim to what its source says.
 
@@ -239,7 +239,7 @@ puts a small button under the answer that opens them in a sheet. Keep each claim
 
 `<meta name="clock-stats" content="https://<code>.goatcounter.com/count">` turns on `C.startStats()`: one anonymous
 count per page view (no cookies, no personal data), recorded with its view and language, e.g.
-`/emissions-clock/methane?lang=fr`; widgets as `.../embed`, with the embedding site as the referrer. `C.track()`
+`/co2-emissions-tracker/methane?lang=fr`; widgets as `.../embed`, with the embedding site as the referrer. `C.track()`
 counts a few clicks (language changes, "Add to your site", "What can I do?"). Nothing is counted on localhost or in
 automated browsers, so tests never show up. A one-line privacy note goes in the footer.
 
@@ -263,17 +263,17 @@ previews can't change by language on a static site, so the picture is in English
 | `npm run style` | No em or en dashes in any text file | every repository |
 | `npm run typecheck` | TypeScript checks the JSDoc types (`jsconfig.json`, strict) | every repository |
 | `npm test` | Unit tests for the pure functions | every repository |
-| `npm run smoke` | Serves the clock, opens it in Chromium at 1280 and 375 px, checks data loads, counters tick, verdicts show, the header picture paints, each language (Arabic right to left) and the widget, no sideways scroll, no dashes, no console errors | clocks |
+| `npm run smoke` | Serves the tracker, opens it in Chromium at 1280 and 375 px, checks data loads, counters tick, verdicts show, the header picture paints, each language (Arabic right to left) and the widget, no sideways scroll, no dashes, no console errors | trackers |
 
-`CLOCK_CORE_DIR=../clock-core npm run smoke` serves clock-core from a local checkout instead of the CDN, to test a
-clock-core change before releasing it. The weekly scheduled run catches data sources that changed or went away.
+`KIT_DIR=../data-story-kit npm run smoke` serves data-story-kit from a local checkout instead of the CDN, to test a
+data-story-kit change before releasing it. The weekly scheduled run catches data sources that changed or went away.
 
 ## Publishing
 
-- **A clock:** merge to `main`; GitHub Pages updates in a minute or two.
-- **clock-core:** see the release steps in its [README](../README.md#release): changelog and version in the pull
-  request, then each clock bumps its pin (two URLs in `index.html`, one in `package.json`) through a pull request whose
-  checks pass. A release tag is optional; the clocks pin the merge commit.
+- **A tracker:** merge to `main`; GitHub Pages updates in a minute or two.
+- **data-story-kit:** see the release steps in its [README](../README.md#release): changelog and version in the pull
+  request, then each tracker bumps its pin (two URLs in `index.html`, one in `package.json`) through a pull request whose
+  checks pass. A release tag is optional; the trackers pin the merge commit.
 
 ## Sources
 
@@ -281,5 +281,5 @@ A card under a slider changes its words, and longer words would push the page ar
 everything the card can say, and it keeps the height of the longest message.
 
 `C.wireSources(list)` opens "Where do these numbers come from?" from every `[data-open-sources]` button: for each number,
-how we know it, how sure we are, and links to the original sources. A link to a clock ending in `#sources` opens it at
+how we know it, how sure we are, and links to the original sources. A link to a tracker ending in `#sources` opens it at
 once. Years far in the future go through `C.farYear`, so they never look more exact than they are.

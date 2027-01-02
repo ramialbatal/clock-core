@@ -2,7 +2,7 @@
 
 ## Checks
 - [ ] `npm run check` passes (style, types, unit tests)
-- [ ] A clock's smoke test passes against this change (`CLOCK_CORE_DIR=../clock-core npm run smoke`)
+- [ ] A tracker's smoke test passes against this change (`KIT_DIR=../data-story-kit npm run smoke`)
 - [ ] New or changed functions have unit tests; `CHANGELOG.md` and `version` updated
 - [ ] No breaking change, or a new major version
 - [ ] No em dashes or en dashes

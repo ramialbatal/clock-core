@@ -4,6 +4,12 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v2.6.0 (2027-01)
+
+- New name: clock-core is now Data Story Kit, with `data-story-kit.js` and `data-story-kit.css`. `clock-core.js` and
+  `clock-core.css` still work: they load the new files.
+- New: `starter/`, a complete small story to copy, and a guide, `docs/getting-started.md`.
+
 ## v2.5.0 (2027-01)
 
 - The words around widgets no longer say "clock" ("Put this on your website", "Open the full page"), in all four
