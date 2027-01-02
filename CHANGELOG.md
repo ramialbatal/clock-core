@@ -4,6 +4,11 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v2.5.0 (2027-01)
+
+- The words around widgets no longer say "clock" ("Put this on your website", "Open the full page"), in all four
+  languages: the projects are now called trackers.
+
 ## v2.4.0 (2027-01)
 
 - `promiseChart` takes `flat`: for a line whose point is that it stands still, the still years are bright and named, the

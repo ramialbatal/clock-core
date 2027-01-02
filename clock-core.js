@@ -115,10 +115,10 @@ const STRINGS = {
     "core.showYearly": "Show yearly values", "core.yearly": "Yearly data", "core.hideYearly": "Hide yearly data",
     "core.showAll": "Show all {n} countries", "core.error": "Something went wrong while loading the data.",
     "core.language": "Language", "core.close.button": "Close",
-    "core.embed.short": "Add to your site", "core.embed.button": "Put this clock on your website", "core.embed.title": "Put this clock on your website",
-    "core.embed.text": "Copy this code into your page. The clock keeps itself up to date, in the language and view you have open now.",
+    "core.embed.short": "Add to your site", "core.embed.button": "Put this on your website", "core.embed.title": "Put this on your website",
+    "core.embed.text": "Copy this code into your page. It keeps itself up to date, in the language and view you have open now.",
     "core.embed.copy": "Copy code", "core.embed.copied": "Copied", "core.embed.preview": "Preview",
-    "core.embed.credit": "Open the full clock",
+    "core.embed.credit": "Open the full page",
   },
   fr: {
     "core.act.button": "Que puis-je faire ?", "core.sources.title": "D’où viennent ces chiffres ?", "core.sources.intro": "Chaque chiffre peut être vérifié. Voici d’où il vient, et à quel point nous en sommes sûrs.", "core.act.intro": "Trois gestes qui changent vraiment les choses, preuves à l’appui.", "core.act.source": "Source", "core.next": "Suivant", "core.previous": "Retour", "core.numbers": "Tous les chiffres", "core.countries": "Voir les pays", "core.reality": "Réalité", "core.promise": "Promesse", "core.done": "Compris", "core.stats": "Les visites sont comptées anonymement avec GoatCounter : sans cookies ni données personnelles.",
@@ -126,10 +126,10 @@ const STRINGS = {
     "core.showYearly": "Voir les valeurs annuelles", "core.yearly": "Données annuelles", "core.hideYearly": "Masquer les données annuelles",
     "core.showAll": "Voir les {n} pays", "core.error": "Un problème est survenu pendant le chargement des données.",
     "core.language": "Langue", "core.close.button": "Fermer",
-    "core.embed.short": "Ajouter à votre site", "core.embed.button": "Ajouter cette horloge à votre site", "core.embed.title": "Ajouter cette horloge à votre site",
-    "core.embed.text": "Copiez ce code dans votre page. L’horloge se met à jour toute seule, dans la langue et l’affichage que vous avez à l’écran.",
+    "core.embed.short": "Ajouter à votre site", "core.embed.button": "Ajouter cette page à votre site", "core.embed.title": "Ajouter cette page à votre site",
+    "core.embed.text": "Copiez ce code dans votre page. La page se met à jour toute seule, dans la langue et l’affichage que vous avez à l’écran.",
     "core.embed.copy": "Copier le code", "core.embed.copied": "Copié", "core.embed.preview": "Aperçu",
-    "core.embed.credit": "Ouvrir l’horloge complète",
+    "core.embed.credit": "Ouvrir la page complète",
   },
   es: {
     "core.act.button": "¿Qué puedo hacer?", "core.sources.title": "¿De dónde salen estas cifras?", "core.sources.intro": "Todas las cifras se pueden comprobar. Aquí está de dónde sale cada una y qué seguridad tenemos.", "core.act.intro": "Tres cosas que marcan una diferencia real, según los datos.", "core.act.source": "Fuente", "core.next": "Siguiente", "core.previous": "Atrás", "core.numbers": "Todas las cifras", "core.countries": "Ver los países", "core.reality": "Realidad", "core.promise": "Promesa", "core.done": "Entendido", "core.stats": "Las visitas se cuentan de forma anónima con GoatCounter: sin cookies ni datos personales.",
@@ -137,10 +137,10 @@ const STRINGS = {
     "core.showYearly": "Ver los datos anuales", "core.yearly": "Datos anuales", "core.hideYearly": "Ocultar los datos anuales",
     "core.showAll": "Ver todos los países ({n})", "core.error": "Hubo un problema al cargar los datos.",
     "core.language": "Idioma", "core.close.button": "Cerrar",
-    "core.embed.short": "Añadir a tu web", "core.embed.button": "Pon este reloj en tu web", "core.embed.title": "Pon este reloj en tu web",
-    "core.embed.text": "Copia este código en tu página. El reloj se actualiza solo, en el idioma y la vista que tienes ahora.",
+    "core.embed.short": "Añadir a tu web", "core.embed.button": "Pon esto en tu web", "core.embed.title": "Pon esto en tu web",
+    "core.embed.text": "Copia este código en tu página. Se actualiza solo, en el idioma y la vista que tienes ahora.",
     "core.embed.copy": "Copiar código", "core.embed.copied": "Copiado", "core.embed.preview": "Vista previa",
-    "core.embed.credit": "Abrir el reloj completo",
+    "core.embed.credit": "Abrir la página completa",
   },
   ar: {
     "core.act.button": "ماذا يمكنني أن أفعل؟", "core.sources.title": "من أين تأتي هذه الأرقام؟", "core.sources.intro": "يمكن التحقق من كل رقم هنا. هذا مصدر كل منها، ومدى ثقتنا به.", "core.act.intro": "ثلاثة أمور تُحدث فرقًا حقيقيًا، تدعمها الأدلة.", "core.act.source": "المصدر", "core.next": "التالي", "core.previous": "السابق", "core.numbers": "كل الأرقام", "core.countries": "شاهد الدول", "core.reality": "الواقع", "core.promise": "الوعد", "core.done": "فهمت", "core.stats": "تُحتسب الزيارات دون تحديد الهوية عبر GoatCounter: بلا ملفات تعريف الارتباط ولا بيانات شخصية.",
@@ -148,10 +148,10 @@ const STRINGS = {
     "core.showYearly": "عرض القيم السنوية", "core.yearly": "البيانات السنوية", "core.hideYearly": "إخفاء البيانات السنوية",
     "core.showAll": "عرض كل الدول ({n})", "core.error": "حدث خطأ أثناء تحميل البيانات.",
     "core.language": "اللغة", "core.close.button": "إغلاق",
-    "core.embed.short": "أضفها إلى موقعك", "core.embed.button": "ضع هذه الساعة على موقعك", "core.embed.title": "ضع هذه الساعة على موقعك",
-    "core.embed.text": "انسخ هذا الرمز وضعه في صفحتك. تُحدَّث الساعة تلقائيًا، باللغة والعرض الظاهرين الآن.",
+    "core.embed.short": "أضفها إلى موقعك", "core.embed.button": "ضع هذه الصفحة على موقعك", "core.embed.title": "ضع هذه الصفحة على موقعك",
+    "core.embed.text": "انسخ هذا الرمز وضعه في صفحتك. تُحدَّث الصفحة تلقائيًا، باللغة والعرض الظاهرين الآن.",
     "core.embed.copy": "نسخ الرمز", "core.embed.copied": "تم النسخ", "core.embed.preview": "معاينة",
-    "core.embed.credit": "افتح الساعة كاملة",
+    "core.embed.credit": "افتح الصفحة كاملة",
   },
 };
 
@@ -1134,7 +1134,7 @@ export function clockUrl({ embed = false } = {}) {
 }
 
 /**
- * Set the page up for its two roles. As a widget: links open in a new tab and a small "Open the full clock" link is
+ * Set the page up for its two roles. As a widget: links open in a new tab and a small "Open the full page" link is
  * added at the bottom. As the full page: adds a small "Add to your site" button in the top row next to the language
  * picker (or at the start of `where` when there is no picker), which opens a dialog with the code to copy and a live
  * preview.
