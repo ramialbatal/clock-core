@@ -4,6 +4,14 @@ Versions follow [semantic versioning](https://semver.org/): a clock written for 
 release; breaking changes get a new major version. Clocks pin an exact commit (or a release tag). Tags are lowercase from
 `v1.1.0` on.
 
+## v2.2.0 (2027-01)
+
+- **New:** `wireSources` opens "Where do these numbers come from?": each number with how we know it, how sure we are, and
+  links to the original sources. A link ending in `#sources` opens it at once. New strings: `core.sources.*`.
+- **New:** `farYear` rounds years that are too far away to be exact.
+- **New:** `steadyCard` keeps a card that changes with a slider as tall as its longest message, so the page never moves.
+- `promiseChart` takes `goal`, the name of the dashed line, for a clock whose line is not a promise.
+
 ## v2.1.0 (2027-01)
 
 - `wireHelp(id)` can wire a second explainer: a `<dialog id="<id>" class="popup">` with `data-open-<id>` and

@@ -1,8 +1,8 @@
 // Unit tests for the pure parts of clock-core. Run with: npm test (node --test, no dependencies).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { promiseChart,
-  signed, pct, digits, escapeHtml, parseCsv, seriesByCode, namesByCode, num, shown, shownSign, project,
+import {
+  farYear, promiseChart, signed, pct, digits, escapeHtml, parseCsv, seriesByCode, namesByCode, num, shown, shownSign, project,
   interpolateMidYear, neededGrowth, verdict, sparkline, tYears, yearFraction, YEAR, fmt, once,
   restOfWorld, changeClass, trendText, signedPct, message, statusCard, badge, TONE_ICON, seeded,
   LANGS, addStrings, t, tOr, hasText, setLang, lang, locale, isRtl, asLang, regionName, flagRegion
@@ -307,4 +307,11 @@ test("promiseChart: both lines on one scale, the gap up to today, and nothing pr
   const alone = promiseChart({ real: [[2015, 40], [2025, 50]], from: 2015, to: 2025 });
   assert.doesNotMatch(alone, /ac-gap|ac-promise|core\.|Promise/);
   assert.match(promiseChart({ real: [[2015, 1]], from: "<b>", to: 2 }), /&lt;b&gt;/);
+});
+
+test("farYear: exact when near, rounded when far, and 'after 2100' at the end", () => {
+  assert.deepEqual(farYear(2057, 2027), { year: 2057, late: false });
+  assert.deepEqual(farYear(2058, 2027), { year: 2060, late: false });
+  assert.deepEqual(farYear(2099, 2027), { year: 2100, late: false });
+  assert.deepEqual(farYear(2103, 2027), { year: 2100, late: true });
 });
