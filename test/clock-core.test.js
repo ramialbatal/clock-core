@@ -304,6 +304,10 @@ test("promiseChart: both lines on one scale, the gap up to today, and nothing pr
   assert.match(html, /class="ac-gap" points="33.3,36 66.7,8 66.7,64 33.3,36"/);   // the promise today: halfway, 30
   assert.match(html, /left: 66.7%; top: 8%;"><span>2025</);
   assert.doesNotMatch(html, /rising/);
+  const later = promiseChart({ real: [[2020, 0], [2025, 50]], promise: [[2025, 50], [2030, 100]], ahead: [[2025, 50], [2030, 75]], pace: "Same pace", from: 2020, to: 2030 });
+  assert.match(later, /class="ac-gap" points="50,50 100,29 100,8 50,50"/);       // still to come: between the pace and the goal
+  assert.match(later, /class="ac-pace" points="50,50 100,29"/);
+  assert.match(later, /Same pace/);
   const alone = promiseChart({ real: [[2015, 40], [2025, 50]], from: 2015, to: 2025 });
   assert.doesNotMatch(alone, /ac-gap|ac-promise|core\.|Promise/);
   assert.match(promiseChart({ real: [[2015, 1]], from: "<b>", to: 2 }), /&lt;b&gt;/);
